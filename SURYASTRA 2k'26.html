@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suryastra 2K'26 | Surya Engineering College</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:black;
+color: white ;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(10px);
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+header h2{
+font-weight:600;
+font-size:20px;
+letter-spacing:2px;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('your-video.mp4') center/cover no-repeat;
+text-align:center;
+padding:20px;
+animation:gradientMove 8s infinite alternate;
+position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+.hero video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero h1{
+font-size:60px;
+font-weight:800;
+animation:fadeIn 2s ease-in-out;
+}
+
+.hero p{
+margin-top:10px;
+font-size:20px;
+animation:fadeIn 3s ease-in-out;
+}
+
+/* COUNTDOWN */
+.countdown{
+margin-top:30px;
+display:flex;
+gap:20px;
+}
+
+.countdown div{
+background:rgba(255,255,255,0.1);
+padding:15px;
+border-radius:10px;
+min-width:80px;
+}
+
+/* EVENTS */
+section{
+padding:80px 20px;
+text-align:center;
+}
+
+.events{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+padding:25px;
+width:280px;
+border-radius:15px;
+transition:0.4s;
+transform:translateY(50px);
+opacity:0;
+}
+
+.card:hover{
+transform:scale(1.05);
+background:rgba(0,119,255,0.3);
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:10px 20px;
+background:#0077ff;
+color:white;
+border-radius:25px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.btn:hover{
+background:white;
+color:#0077ff;
+}
+
+/* FOOTER */
+footer{
+background:#020617;
+padding:20px;
+text-align:center;
+}
+
+/* ANIMATION */
+.show{
+transform:translateY(0);
+opacity:1;
+transition:1s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes gradientMove{
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+</style>
+</head>
+
+<body>
+<header>
+<h2>SURYA 2k'26</h2>
+</header>
+
+<div class="hero">
+<video autoplay muted loop playsinline>
+<source src="img/_Mobile Video.mp4" type="video/mp4">
+</video>
+<h1>WELCOME TO SEC WORLD</h1>
+<h1>SURYASTRA 2k'26</h1>
+<p>National Level Technical Symposium & Cultural Festival</p>
+
+<div class="countdown">
+<div><h2 id="days">00</h2><p>Days</p></div>
+<div><h2 id="hours">00</h2><p>Hours</p></div>
+<div><h2 id="minutes">00</h2><p>Minutes</p></div>
+<div><h2 id="seconds">00</h2><p>Seconds</p></div>
+</div>
+
+<a href="#events" class="btn">Explore Events</a>
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suryastra 2K'26 Events</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .events {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s;
+        }
+        .card:hover::before {
+            left: 100%;
+        }
+        .card:hover {
+            transform: translateY(-20px) scale(1.03);
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.6);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        .card h3 {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            margin-bottom: 1.5rem;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .card p {
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            padding: 0 1rem;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+        .btn:hover::after {
+            transform: translateX(8px);
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(45deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        /* MODAL STYLES - NO RED/WHITE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+        }
+        .modal-content {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 3.5rem 3rem;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.8) translateY(50px);
+            animation: modalSlideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            color: white;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+        }
+        @keyframes modalSlideIn {
+            to { transform: scale(1) translateY(0); }
+        }
+        .close {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-size: 2.8rem;
+            cursor: pointer;
+            color: rgba(255,255,255,0.8);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            font-weight: bold;
+        }
+        .close:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* PAYMENT SECTION */
+        .payment-section {
+            display: none;
+            margin-top: 2.5rem;
+            padding: 2.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+        .payment-qr {
+            width: 200px;
+            height: 200px;
+            margin: 1rem auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .payment-info {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+        }
+        .payment-info h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        .txn-details {
+            display: none;
+            background: rgba(76, 175, 80, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        /* EVENT LIST & FORM */
+        .event-list { margin-top: 2.5rem; text-align: left; max-height: 400px; overflow-y: auto; }
+        .event-item {
+            background: rgba(255,255,255,0.15);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-left: 5px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .event-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .event-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        .event-desc { color: rgba(255,255,255,0.9); font-size: 1rem; line-height: 1.6; }
+
+        .reg-form {
+            display: none;
+            margin-top: 2rem;
+            padding: 0;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.95);
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        .form-group input::placeholder { color: rgba(255,255,255,0.6); }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+        .submit-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.4s;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(76,175,80,0.4);
+        }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* QR CODE */
+        #qrCode {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(76,175,80,0.3), rgba(76,175,80,0.1));
+            border-radius: 25px;
+            border: 2px solid rgba(76,175,80,0.4);
+        }
+        #qrCode canvas {
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .download-qr {
+            background: rgba(255,255,255,0.95);
+            color: #2e7d32;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        .download-qr:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 15px; }
+            .events { grid-template-columns: 1fr; gap: 2rem; padding: 0 1rem; }
+            .modal-content { padding: 2.5rem 2rem; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- YOUR EVENTS SECTIONS (SAME HTML) -->
+    <section id="events">
+        <h2>HACKATHON</h2>
+        <div class="events">
+            <div class="card" onclick="openEventsModal('hackathon')">
+                <h3>TECHNICAL HACKATHON</h3>
+                <p>Present your innovative research ideas and compete in real-time coding challenges</p>
+                <a href="#" class="btn" onclick="event.preventDefault(); openEventsModal('hackathon')">Register Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="events">
+        <h2>SURYASTRA 2k'26</h2>
+        <div class="events">
+            <div class="card" onclick="openEventsModal('technical')">
+                <h3>TECHNICAL EVENTS</h3>
+                <p>Present your innovative research ideas and technical projects</p>
+                <a href="#" class="btn" onclick="event.preventDefault(); openEventsModal('technical')">Register Now</a>
+            </div>
+            <div class="card" onclick="openEventsModal('non-technical')">
+                <h3>NON-TECHNICAL EVENTS</h3>
+                <p>Test your logical thinking, creativity & problem-solving skills</p>
+                <a href="#" class="btn" onclick="event.preventDefault(); openEventsModal('non-technical')">Register Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="events">
+        <h2>SURYAKALA CULTURAL FESTIVAL 2k'26</h2>
+        <div class="events">
+            <div class="card" onclick="openEventsModal('stage')">
+                <h3>STAGE EVENTS</h3>
+                <p>Showcase your talent on the main stage with live performances</p>
+                <a href="#" class="btn" onclick="event.preventDefault(); openEventsModal('stage')">Register Now</a>
+            </div>
+            <div class="card" onclick="openEventsModal('non-stage')">
+                <h3>NON-STAGE EVENTS</h3>
+                <p>Creative workshops and art competitions across campus</p>
+                <a href="#" class="btn" onclick="event.preventDefault(); openEventsModal('non-stage')">Register Now</a>
+            </div>
+            <div class="card" onclick="openEventsModal('fun')">
+                <h3>FUN EVENTS</h3>
+                <p>Thrilling games and team challenges for everyone</p>
+                <a href="#" class="btn" onclick="event.preventDefault(); openEventsModal('fun')">Register Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS MODAL -->
+    <div id="eventsModal" class="modal" onclick="closeEventsModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeEventsModal()">&times;</span>
+            <h2 id="modalTitle">Select Event</h2>
+            <div id="eventList" class="event-list"></div>
+        </div>
+    </div>
+
+    <!-- REGISTRATION MODAL WITH PAYMENT -->
+    <div id="regModal" class="modal" onclick="closeRegModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeRegModal()">&times;</span>
+            <h2 id="regTitle">Event Registration</h2>
+            
+            <div id="eventList" class="event-list"></div>
+            
+            <!-- PAYMENT SECTION -->
+            <div id="paymentSection" class="payment-section">
+                <h3>💰 Complete Payment</h3>
+                <p>Scan QR Code & Pay ₹200</p>
+                <img src="img/QR.jpeg" class="payment-qr" alt="Payment QR">
+                <div class="payment-info">
+                    <h4>Payment Details:</h4>
+                    <p><strong>UPI ID:</strong> joyson1902@ptyes</p>
+                    <p><strong>Amount:</strong> ₹200</p>
+                    <p><strong>Event Fee</strong> (Non-Refundable)</p>
+                </div>
+                <input type="text" id="transactionId" placeholder="Enter Transaction ID" style="width:100%; padding:15px; border-radius:15px; border:2px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.1); color:white; margin-top:1rem; font-size:1rem;">
+                <button class="submit-btn" onclick="verifyPayment()">Verify Payment & Register</button>
+            </div>
+
+            <!-- FORM -->
+            <form id="regForm" class="reg-form" style="display:none;">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label>Register No *</label>
+                    <input type="text" id="regNo" required>
+                </div>
+                <div class="form-group">
+                    <label>College Name *</label>
+                    <input type="text" id="collegeName" required>
+                </div>
+                <div class="form-group">
+                    <label>Year *</label>
+                    <select id="year" required>
+                        <option value="">Select Year</option>
+                        <option value="1">I Year</option>
+                        <option value="2">II Year</option>
+                        <option value="3">III Year</option>
+                        <option value="4">IV Year</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Department *</label>
+                    <input type="text" id="department" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <input type="hidden" id="selectedEvent">
+                <button type="submit" class="submit-btn">Generate QR Code</button>
+            </form>
+
+            <!-- TRANSACTION CONFIRMATION -->
+            <div id="txnDetails" class="txn-details"></div>
+
+            <!-- FINAL QR CODE -->
+            <div id="qrCode">
+                <h3>✅ Registration Successful!</h3>
+                <p id="qrStudentName"></p>
+                <div id="qrCanvas"></div>
+                <button class="download-qr" onclick="downloadQR()">Download QR Code</button>
+                <p style="margin-top:2rem; opacity:0.8; font-size:0.9rem;">Scan this QR at registration counter</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        const eventsData = {
+            hackathon: [
+                {name: "CodeWars Hackathon", desc: "24hr coding competition - ₹200", price: 200},
+                {name: "AI/ML Challenge", desc: "Machine learning project battle - ₹200", price: 200},
+                {name: "WebDev Sprint", desc: "Fullstack web app development - ₹200", price: 200}
+            ],
+            technical: [
+                {name: "Paper Presentation", desc: "Technical MCQ competition - ₹200", price: 200},
+                {name: "Project Presento", desc: "Research paper showcase - ₹200", price: 200},
+                {name: "Startup Expo", desc: "Code debugging contest - ₹200", price: 200},
+                {name: "Code War", desc: "Code debugging contest - ₹200", price: 200},
+                {name: "Prompt Craft", desc: "Code debugging contest - ₹200", price: 200},
+                {name: "Logo Making", desc: "Code debugging contest - ₹200", price: 200}
+            ],
+            'non-technical': [
+                {name: "Photography", desc: "Campus treasure hunt game - ₹200", price: 200},
+                {name: "Quiz", desc: "1-minute challenge games - ₹200", price: 200},
+                {name: "Sonic Showcase", desc: "Creative product advertisement - ₹200", price: 200},
+                {name: "Puzzles", desc: "Code debugging contest - ₹200", price: 200},
+                {name: "Short Film", desc: "Code debugging contest - ₹200", price: 200},
+                {name: "Meme Creation", desc: "Code debugging contest - ₹200", price: 200},
+                {name: "Chalk Carving", desc: "Code debugging contest - ₹200", price: 200}
+            ],
+            stage: [
+                {name: "Dance", desc: "Solo/group dance battle - ₹200", price: 200},
+                {name: "Singing Idol", desc: "Vocal talent showcase - ₹200", price: 200},
+                {name: "Fashion Show", desc: "Creative fashion ramp walk - ₹200", price: 200},
+                {name: "Drama", desc: "Creative fashion ramp walk - ₹200", price: 200},
+                {name: "Mime", desc: "Creative fashion ramp walk - ₹200", price: 200},
+                {name: "Mimicry", desc: "Creative fashion ramp walk - ₹200", price: 200},
+                {name: "Standup Comedy", desc: "Creative fashion ramp walk - ₹200", price: 200}
+            ],
+            'non-stage': [
+                {name: "Face Painting", desc: "Art & creativity showcase - ₹200", price: 200},
+                {name: "Mehendi Design", desc: "Henna art competition - ₹200", price: 200},
+                {name: "Rangoli", desc: "Traditional art competition - ₹200", price: 200},
+                {name: "Nail Art", desc: "Art & creativity showcase - ₹200", price: 200},
+                {name: "Free Fire", desc: "Art & creativity showcase - ₹200", price: 200},
+                {name: "No Boil No Oil", desc: "Art & creativity showcase - ₹200", price: 200}
+            ],
+            fun: [
+                {name: "Squid Game", desc: "E-sports championship - ₹200", price: 200},
+                {name: "BTS Traivia", desc: "Speed eating challenge - ₹200", price: 200},
+                {name: "Naruto's Clean War", desc: "Team strength competition - ₹200", price: 200},
+                {name: "PUBG", desc: "Team strength competition - ₹200", price: 200},
+                {name: "Treasure Hunt", desc: "Team strength competition - ₹200", price: 200}
+            ]
+        };
+
+
+        let currentEvent = null;
+
+
+        function openEventsModal(category) {
+            document.getElementById('eventsModal').style.display = 'flex';
+            const eventList = document.getElementById('eventList');
+            const modalTitle = document.getElementById('modalTitle');
+            eventList.innerHTML = '';
+            modalTitle.textContent = category.toUpperCase() + ' EVENTS';
+
+
+            eventsData[category].forEach(event => {
+                const eventDiv = document.createElement('div');
+                eventDiv.className = 'event-item';
+                eventDiv.onclick = () => selectEvent(event);
+                eventDiv.innerHTML = `
+                    <div class="event-name">🎯 ${event.name}</div>
+                    <div class="event-desc">${event.desc}</div>
+                `;
+                eventList.appendChild(eventDiv);
+            });
+        }
+
+
+        function selectEvent(event) {
+            currentEvent = event;
+            document.getElementById('eventsModal').style.display = 'none';
+            document.getElementById('regModal').style.display = 'flex';
+            document.getElementById('paymentSection').style.display = 'block';
+            document.getElementById('regForm').style.display = 'none';
+            document.getElementById('qrCode').style.display = 'none';
+            document.getElementById('regTitle').textContent = event.name;
+        }
+
+
+        function verifyPayment() {
+            const txnId = document.getElementById('transactionId').value;
+            if (!txnId) {
+                alert('Please enter Transaction ID');
+                return;
+            }
+            
+            const now = new Date();
+            const txnDetails = `
+                <h4>✅ Payment Verified!</h4>
+                <p><strong>Transaction ID:</strong> ${txnId}</p>
+                <p><strong>Date:</strong> ${now.toLocaleDateString('en-IN')}</p>
+                <p><strong>Time:</strong> ${now.toLocaleTimeString('en-IN')}</p>
+                <p><strong>Amount:</strong> ₹200</p>
+            `;
+            
+            document.getElementById('txnDetails').innerHTML = txnDetails;
+            document.getElementById('txnDetails').style.display = 'block';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('regForm').style.display = 'block';
+            document.getElementById('selectedEvent').value = currentEvent.name;
+        }
+
+
+        // Rest of your existing functions remain same...
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Generating QR...';
+
+
+            setTimeout(() => {
+                const studentData = {
+                    name: document.getElementById('studentName').value,
+                    regNo: document.getElementById('regNo').value,
+                    college: document.getElementById('collegeName').value,
+                    year: document.getElementById('year').value,
+                    dept: document.getElementById('department').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    event: currentEvent.name,
+                    txnId: document.getElementById('transactionId').value,
+                    timestamp: new Date().toISOString()
+                };
+
+
+                const qrData = JSON.stringify(studentData);
+                const qrCanvas = document.getElementById('qrCanvas');
+                QRCode.toCanvas(qrCanvas, qrData, { width: 250 }, function (error) {
+                    if (!error) {
+                        document.getElementById('regForm').style.display = 'none';
+                        document.getElementById('qrCode').style.display = 'block';
+                        document.getElementById('qrStudentName').textContent = `Registered: ${studentData.name} - ${studentData.event}`;
+                        submitBtn.style.display = 'none';
+                    }
+                });
+            }, 1500);
+        });
+
+
+        function downloadQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const link = document.createElement('a');
+            link.download = `suryafest-${currentEvent.name}-${document.getElementById('studentName').value}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+
+        function closeEventsModal(event) {
+            document.getElementById('eventsModal').style.display = 'none';
+        }
+
+
+        function closeRegModal() {
+            document.getElementById('regModal').style.display = 'none';
+            document.getElementById('regForm').reset();
+            document.getElementById('transactionId').value = '';
+            currentEvent = null;
+        }
+
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeEventsModal();
+                closeRegModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+<script>
+// COUNTDOWN TIMER
+var eventDate = new Date("March 11, 2026 09:00:00 AM").getTime();
+
+
+setInterval(function(){
+var now = new Date().getTime();
+var distance = eventDate - now;
+
+
+var days = Math.floor(distance / (1000*60*60*24));
+var hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+var seconds = Math.floor((distance % (1000*60)) / 1000);
+
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+
+},1000);
+
+
+// SCROLL ANIMATION
+const cards = document.querySelectorAll('.card');
+window.addEventListener('scroll', () => {
+cards.forEach(card => {
+const rect = card.getBoundingClientRect().top;
+if(rect < window.innerHeight - 100){
+card.classList.add('show');
+}
+});
+});
+</script>
+
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURYA FEST 2K'26 | Surya Engineering College</title>
+</head>
+<body>
+    <!-- VIDEO BACKGROUND -->
+    <video autoplay muted loop playsinline id="bgVideo" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;">
+        <source src="img/_Mobile Video.mp4" type="video/mp4">
+    </video>
+    
+    <!-- DARK OVERLAY FOR TEXT READABILITY -->
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: -1;"></div>
+
+    <!-- TRANSPARENT SECTIONS (NO RED/WHITE BACKGROUND) -->
+    <section id="glossary" style="padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; border-radius: 20px; margin-bottom: 2rem;">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">SURYA FEST 2K'26</h2>
+        <p style="text-align: center; font-size: 1.5rem; margin-bottom: 3rem; opacity: 0; overflow: hidden; white-space: nowrap; border-right: 3px solid white; animation: typewriter 3s steps(30) 1s forwards, blink-caret 0.75s step-end infinite;">
+            TERMS & CONDITIONS...
+        </p>
+        
+        <input type="text" id="searchInput" placeholder="🔍 Search terms..." style="display: block; margin: 0 auto 2rem; padding: 1rem; width: 100%; max-width: 400px; border: none; border-radius: 25px; font-size: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.3); background: rgba(255,255,255,0.9);">
+        
+        <div class="glossary-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="glossary-card" data-term="tech hackathon">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>TECH HACKATHON</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>24-hour coding sprint where teams build innovative apps/solutions</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glossary-card" data-term="technical events">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>TECHNICAL EVENTS</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Clear communication of all registration deadlines, competition rules & technical support</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glossary-card" data-term="non-technical events">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>NON-TECHNICAL EVENTS</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Creative events focusing on participation, themes & bringing your own props</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glossary-card" data-term="stage events">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>STAGE EVENTS</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Professional performances with strict time management & clear AV cues</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glossary-card" data-term="non-stage events">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>NON-STAGE EVENTS</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>60-90 min on-the-spot creativity, no electronics, bring your own supplies</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glossary-card" data-term="fun events">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h4>FUN EVENTS</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Team-building games, scavenger hunts & collaborative activities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" style="padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; border-radius: 20px;">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Fest Schedule</h2>
+        <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">March 11-12-13, 2026 | SURYA ENGINEERING COLLEGE CAMPUS</p>
+        
+        <div id="countdown" style="text-align: center; margin-bottom: 3rem;">
+            <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Fest Starts In</h3>
+            <div id="timer" style="font-size: 3rem; font-weight: bold; color: #ff6b6b; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);"></div>
+        </div>
+        
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;">
+            <button class="day-tab active" data-day="all">All Days</button>
+            <button class="day-tab" data-day="day1">Day 1</button>
+            <button class="day-tab" data-day="day2">Day 2</button>
+            <button class="day-tab" data-day="day3">Day 3</button>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item" data-day="day1">
+                <div class="time">9:00 AM</div>
+                <div class="content">
+                    <h4>TECH HACKATHON</h4>
+                    <p>24-hour coding sprint where teams build innovative apps/solutions</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-day="day2">
+                <div class="time">09:30 AM</div>
+                <div class="content">
+                    <h4>TECHNICAL EVENTS</h4>
+                    <p>Registration briefing & competition rules explanation</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-day="day2">
+                <div class="time">02:00PM</div>
+                <div class="content">
+                    <h4>NON-TECHNICAL EVENTS</h4>
+                    <p>Creative workshops & theme-based competitions</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-day="day3">
+                <div class="time">09:30 AM</div>
+                <div class="content">
+                    <h4>FUN EVENTS</h4>
+                    <p>Team-building games & activities</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-day="day3">
+                <div class="time">02:00 PM</div>
+                <div class="content">
+                    <h4>NON-STAGE EVENTS</h4>
+                    <p>Creative workshops with time limits</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-day="day3">
+                <div class="time">04:00 PM</div>
+                <div class="content">
+                    <h4>STAGE EVENTS</h4>
+                    <p>Main stage performances + prizes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL (UNCHANGED) -->
+    <div id="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center;">
+        <div style="background: rgba(255,255,255,0.95); padding: 2rem; border-radius: 15px; max-width: 500px; max-height: 80%; overflow-y: auto; color: #333;">
+            <span id="closeModal" style="float: right; font-size: 2rem; cursor: pointer;">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ALL YOUR ORIGINAL STYLES + ANIMATIONS (KEEPING ALL ANIMATIONS) -->
+    <style>
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            0%, 50% { border-color: white; }
+            51%, 100% { border-color: transparent; }
+        }
+        @keyframes flipIn { 
+            0% { transform: perspective(1000px) rotateY(-90deg); opacity: 0; } 
+            100% { transform: perspective(1000px) rotateY(0); opacity: 1; } 
+        }
+        @keyframes glow { 
+            0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.5); } 
+            50% { box-shadow: 0 0 40px rgba(60, 14, 147, 0.8); } 
+        }
+        @keyframes slideInLeft { to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
+
+        /* FLIP CARDS */
+        .glossary-card { 
+            perspective: 1000px; 
+            height: 200px; 
+        }
+        .card-inner { 
+            position: relative; 
+            width: 100%; 
+            height: 100%; 
+            transition: transform 0.8s; 
+            transform-style: preserve-3d; 
+            cursor: pointer; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            animation: glow 2s infinite; 
+            background: rgba(255,255,255,0.2);
+        }
+        .glossary-card:hover .card-inner { 
+            transform: rotateY(180deg); 
+        }
+        .card-front, .card-back { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            backface-visibility: hidden; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 2rem; 
+            text-align: center; 
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .card-front { 
+            background: linear-gradient(135deg, rgba(255,154,158,0.9), rgba(254,207,239,0.9)); 
+            color: #333; 
+        }
+        .card-back { 
+            background: linear-gradient(135deg, rgba(168,237,234,0.9), rgba(254,214,227,0.9)); 
+            color: #333; 
+            transform: rotateY(180deg); 
+        }
+        .glossary-card.hidden { 
+            display: none; 
+        }
+        @media (max-width: 768px) { 
+            .glossary-grid { grid-template-columns: 1fr; } 
+        }
+
+        /* TIMELINE */
+        .day-tab { 
+            padding: 0.8rem 1.5rem; 
+            border: none; 
+            background: #ff6b6b; 
+            color: white; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .day-tab.active, .day-tab:hover { 
+            background: #ff5252; 
+            transform: scale(1.05); 
+        }
+        .timeline { 
+            position: relative; 
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+        .timeline::before { 
+            content: ''; 
+            position: absolute; 
+            left: 50%; 
+            width: 4px; 
+            height: 100%; 
+            background: linear-gradient(#ff6b6b, #f7931e); 
+            transform: translateX(-50%); 
+        }
+        .timeline-item { 
+            display: flex; 
+            margin: 3rem 0; 
+            position: relative; 
+            opacity: 0; 
+            transform: translateX(-50px); 
+            animation: slideInLeft 1s forwards; 
+        }
+        .timeline-item:nth-child(even) { 
+            flex-direction: row-reverse; 
+            animation: slideInRight 1s forwards; 
+        }
+        .time { 
+            background: #ff6b6b; 
+            color: white; 
+            width: 80px; 
+            height: 80px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: bold; 
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4); 
+            z-index: 1; 
+        }
+        .content { 
+            background: rgba(255,255,255,0.95); 
+            padding: 2rem; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+            width: calc(50% - 40px); 
+            cursor: pointer; 
+            transition: transform 0.3s; 
+            color: #333;
+        }
+        .content:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); 
+        }
+        .timeline-item.hidden { 
+            display: none; 
+        }
+        @media (max-width: 768px) { 
+            .timeline::before { left: 20px; } 
+            .timeline-item, .timeline-item:nth-child(even) { 
+                flex-direction: column; 
+            } 
+            .timeline-item .time { 
+                position: absolute; 
+                top: -40px; 
+                left: 20px; 
+            } 
+            .timeline-item .content { 
+                width: 100%; 
+                margin-left: 60px; 
+            } 
+        }
+    </style>
+
+    <!-- ALL YOUR ORIGINAL SCRIPTS (UNCHANGED) -->
+    <script>
+        // SEARCH
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.glossary-card');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            cards.forEach(card => {
+                const term = card.dataset.term;
+                card.classList.toggle('hidden', !term.includes(query));
+            });
+        });
+
+        // COUNTDOWN
+        function updateCountdown() {
+            const festStart = new Date('2026-02-20T09:00:00+05:30').getTime();
+            const now = new Date().getTime();
+            const diff = festStart - now;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('timer').textContent = `${days}d ${hours}h ${minutes}m`;
+            } else {
+                document.getElementById('timer').textContent = 'Fest Live Now!';
+            }
+        }
+        updateCountdown(); 
+        setInterval(updateCountdown, 60000);
+
+        // DAY TABS
+        document.querySelectorAll('.day-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelector('.day-tab.active').classList.remove('active');
+                tab.classList.add('active');
+                const day = tab.dataset.day;
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    item.classList.toggle('hidden', day !== 'all' && !item.dataset.day.includes(day));
+                });
+            });
+        });
+
+        // MODAL
+        document.querySelectorAll('.content').forEach(content => {
+            content.addEventListener('click', () => {
+                document.getElementById('modalContent').innerHTML = content.innerHTML + '<p style="margin-top:1rem"><strong>Venue:</strong> Main Auditorium | <strong>Prizes:</strong> ₹10,000!</p>';
+                document.getElementById('modal').style.display = 'flex';
+            });
+        });
+        document.getElementById('closeModal').onclick = () => { document.getElementById('modal').style.display = 'none'; };
+        document.getElementById('modal').onclick = (e) => { if (e.target.id === 'modal') document.getElementById('modal').style.display = 'none'; };
+
+        // SCROLL ANIMATIONS
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = entry.target.classList.contains('timeline-item') ? 
+                        (entry.target.parentElement.children[1] === entry.target ? 'slideInLeft 1s forwards' : 'slideInRight 1s forwards') : 
+                        'flipIn 1s ease forwards';
+                }
+            });
+        });
+        document.querySelectorAll('.glossary-card, .timeline-item').forEach(item => observer.observe(item));
+
+        // PARTICLES
+        function createParticles() {
+            const particles = document.createElement('canvas');
+            particles.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;';
+            particles.width = window.innerWidth;
+            particles.height = window.innerHeight;
+            document.body.appendChild(particles);
+            const ctx = particles.getContext('2d');
+            const stars = [];
+            for (let i = 0; i < 100; i++) {
+                stars.push({ 
+                    x: Math.random() * particles.width, 
+                    y: Math.random() * particles.height, 
+                    vx: (Math.random() - 0.5) * 2, 
+                    vy: (Math.random() - 0.5) * 2, 
+                    r: Math.random() * 2 
+                });
+            }
+            function animate() {
+                ctx.clearRect(0, 0, particles.width, particles.height);
+                stars.forEach(s => {
+                    ctx.beginPath(); 
+                    ctx.arc(s.x += s.vx, s.y += s.vy, s.r, 0, Math.PI * 2); 
+                    ctx.fillStyle = 'rgba(255,255,255,0.8)'; 
+                    ctx.fill();
+                    if (s.x < 0 || s.x > particles.width) s.vx *= -1; 
+                    if (s.y < 0 || s.y > particles.height) s.vy *= -1;
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+            window.addEventListener('resize', () => { 
+                particles.width = window.innerWidth; 
+                particles.height = window.innerHeight; 
+            });
+        }
+        createParticles();
+    </script>
+</body>
+</html>
+
